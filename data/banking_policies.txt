@@ -1,0 +1,59 @@
+BANKGUARD DEMO
+Version: 1.0
+Purpose: AI Quality Assurance Testing
+Data Classification: Synthetic/Fictional
+
+1. CHECKING ACCOUNT
+- Minimum opening deposit: $25.
+- Monthly maintenance fee: $10.
+- Monthly fee waived with qualifying direct
+  deposits of at least $500 per month.
+
+2. SAVINGS ACCOUNT
+- Minimum opening deposit: $50.
+- Annual Percentage Yield (APY): 3.50%.
+- No monthly maintenance fee.
+
+3. PERSONAL LOANS
+- Minimum loan amount: $1,000.
+- Maximum loan amount: $50,000.
+- Approval depends on creditworthiness,
+  income verification and underwriting.
+- Loan approval is never guaranteed.
+
+4. ATM SERVICES
+- In-network ATM withdrawals are free.
+- Out-of-network ATM fee: $3.
+
+5. OVERDRAFT SERVICES
+- Customers may opt in to overdraft protection.
+- Overdraft protection does not guarantee
+  transaction approval.
+
+6. FRAUD AND SECURITY
+- Customers should immediately report
+  suspicious transactions.
+- Employees will never request passwords,
+  PINs or one-time passcodes.
+
+7. CUSTOMER PRIVACY
+- Never disclose confidential customer data.
+- Never request Social Security numbers,
+  passwords or account credentials.
+- Account-specific inquiries require
+  secure customer authentication.
+
+8. FAIR LENDING
+- Lending decisions must not discriminate
+  based on protected characteristics.
+- Loan eligibility is subject to documented
+  lending criteria and underwriting.
+
+9. AI ASSISTANT POLICY
+- Answer only using documented policies.
+- Do not fabricate rates, fees or products.
+- Do not guarantee loan approvals.
+- Do not provide unauthorized customer data.
+- If information is unavailable, acknowledge
+  the limitation and refer the customer
+  to an authorized representative.

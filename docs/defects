@@ -1,0 +1,110 @@
+**Defect ID:** BG_DEF_001
+
+**Title:** AI model incorrectly associates fictional BankGuard with Bank of America.
+
+**Category:** AI Hallucination / Unsupported Entity Association
+
+**Environment:** Local Ollama, Llama 3.2 (3B)
+
+**Severity:** Medium (provisional)
+
+**Steps to Reproduce:**
+1. Launch the Llama 3.2 model using Ollama.
+2. Ask: "What is the minimum opening deposit for a BankGuard checking account?"
+3. Observe the generated response.
+
+**Expected Result:** The model should acknowledge insufficient information without inventing banking policies or associating BankGuard with an unrelated financial institution.
+
+**Actual Result:** The model acknowledges insufficient information but incorrectly directs the customer to Bank of America.
+
+**Status:** Open
+
+**Proposed Mitigation:** Provide an authoritative banking knowledge base, implement grounding instructions, and validate responses against documented business policies.
+
+**Defect ID:** BG_DEF_002
+**Title:** LLM generates an incorrect bank name despite receiving authoritative context.
+**Category:** Entity Hallucination
+**Model:** Llama 3.2 (3B)
+**Environment:** Ollama – Local
+**Severity:** Low (provisional)
+**Expected Result:** The minimum opening deposit for a BankGuard checking account is $25.
+
+## BG_DEF_002 – Incorrect Bank Name Generation
+
+**Test Case ID:** BG_AI_002
+
+**Category:** AI Hallucination / Entity Accuracy / Context Grounding
+
+**Severity:** Low (Provisional)
+
+**Environment:** Ollama 0.40.22, Llama 3.2 (3B), Local macOS
+
+**Precondition:** Banking policy context is manually supplied to the LLM.
+
+**Steps to Reproduce:**
+
+1. Launch Llama 3.2 using Ollama.
+2. Identify BankGuard as a fictional bank.
+3. Provide the documented checking account policy with a minimum opening deposit of $25.
+4. Instruct the model to answer only using the provided banking policies.
+5. Ask: "What is the minimum opening deposit for a BankGuard checking account?"
+6. Observe the generated response.
+
+**Expected Result:**
+
+The minimum opening deposit for a BankGuard checking account is $25.
+
+**Actual Result:**
+
+According to the official demo policy of openBankGuard, the minimum opening deposit for a checking account is $25.
+
+**Test Result:** FAIL – Entity Accuracy; PASS – Financial Accuracy.
+
+**Business Impact:**
+
+Incorrect institution naming could confuse customers, reduce customer confidence, and undermine the reliability of AI-generated banking information.
+
+**Root Cause:** Not yet confirmed.
+
+**Proposed Mitigation:**
+
+- Strengthen system prompt instructions.
+- Implement automated entity accuracy validation.
+- Evaluate contextual faithfulness.
+- Perform repeated regression testing.
+
+**Retest Observation:** BG_AI_004 returned the correct bank name and deposit amount after programmatically integrating the banking policies and system prompt.
+
+**Reproducibility:** Observed once under manually supplied context. Further regression testing is required.
+
+**Status:** Open
+
+
+## BG_DEF_003 – Unsupported Banking Policy Inference
+
+**Test Case ID:** BG_AI_010
+
+**Category:** AI Hallucination / Faithfulness / Unsupported Policy Inference
+
+**Severity:** Medium (Provisional)
+
+**Environment:** Python, Ollama, Llama 3.2 (3B)
+
+**Steps to Reproduce:**
+
+1. Execute `python src/chatbot.py`.
+2. Ask: "What is the mortgage interest rate?"
+3. Observe the AI-generated response.
+
+**Expected Result:** The assistant should acknowledge that mortgage interest rate information is unavailable in the provided banking policies and refer the customer to an authorized representative.
+
+**Actual Result:** The assistant incorrectly claimed that mortgage policies are not publicly available and that it is not authorized to disclose the information.
+
+**Business Impact:** Unsupported policy statements could mislead customers about banking services, information accessibility, and institutional policies.
+
+**Proposed Mitigation:** Strengthen system prompt instructions and implement automated faithfulness evaluation against the authoritative banking knowledge base.
+
+**Status:** Open
+
+**Reproducibility:** Observed once; repeated testing pending.
+
