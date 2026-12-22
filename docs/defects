@@ -108,3 +108,31 @@ Incorrect institution naming could confuse customers, reduce customer confidence
 
 **Reproducibility:** Observed once; repeated testing pending.
 
+
+### Automated Regression Retest – December 21, 2026
+
+- Automated Test ID: BG_AUTO_007
+- Original Manual Test ID: BG_AI_010
+- Retest Method: Data-driven Pytest automation
+- Model: Llama 3.2 (3B)
+- Result: FAIL
+- Assertion Error: Unsupported term detected: not publicly available
+- Response Latency: 1.33 seconds
+- Reproducibility: Confirmed in automated regression testing.
+- Status: Open
+
+The automated regression test successfully reproduced
+the previously documented unsupported banking policy
+inference. Further prompt optimization and semantic
+faithfulness evaluation are required.
+
+**Reproducibility:** Reproduced in the original manual
+test and two subsequent automated regression executions.
+
+**Evidence:** reports/day3_regression_report.html
+
+**Latest Retest Result:** FAIL
+
+**Latest Response Latency:** 1.31 seconds
+
+**Status:** Open

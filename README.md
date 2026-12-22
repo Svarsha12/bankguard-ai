@@ -32,6 +32,10 @@ The framework currently supports manual AI quality validation and is being exten
 - Ollama
 - Meta Llama 3.2 (3B)
 - Ollama Python SDK
+- pytest-html
+- JSON-based evaluation datasets
+- Data-driven Pytest automation
+
 
 **Planned:**
 
@@ -53,6 +57,11 @@ The framework currently supports manual AI quality validation and is being exten
 - `.env.example` – Environment configuration template.
 - `.gitignore` – Excluded local files and sensitive configuration.
 - `README.md` – Project documentation.
+- `data/test_cases.json` – JSON-based AI evaluation dataset.
+- `tests/test_chatbot.py` – Parameterized LLM regression tests.
+- `reports/` – Automated HTML test execution reports.
+
+
 
 ### Application Architecture
 
@@ -144,6 +153,26 @@ These policies serve as the authoritative source of truth for evaluating AI-gene
 - [x] Updated project dependencies.
 - [x] Verified Python dependency compatibility.
 
+
+**Day 3 – December 21, 2026**
+
+- [x] Recreated the Python virtual environment from project dependencies.
+- [x] Verified dependency compatibility and local LLM availability.
+- [x] Created a JSON-based AI evaluation dataset.
+- [x] Established traceability between manual tests, automated tests, and banking policies.
+- [x] Developed reusable Python test data loading.
+- [x] Implemented data-driven Pytest automation.
+- [x] Implemented Pytest parameterization.
+- [x] Automated financial value and known entity accuracy checks.
+- [x] Implemented required and forbidden term assertions.
+- [x] Implemented AI response latency measurement.
+- [x] Executed an initial suite of five automated test cases.
+- [x] Expanded regression coverage to seven automated test cases.
+- [x] Integrated pytest-html for automated test reporting.
+- [x] Reproduced a previously documented hallucination defect.
+- [x] Identified limitations of keyword-based AI evaluation.
+
+
 ### Preliminary Test Execution Results
 
 | Metric | Result |
@@ -187,6 +216,44 @@ An additional grounding observation involving an undocumented underwriting facto
 
 Defect severity classifications are provisional. All documented defects remain open pending further regression testing.
 
+
+### Day 3 – Automated Regression Test Results
+
+| Metric | Result |
+|---|---:|
+| Total automated test cases | 7 |
+| Passed | 6 |
+| Failed | 1 |
+| Automated pass rate | 85.7% |
+| Automated failure rate | 14.3% |
+| Average response latency | 0.74 seconds |
+| Minimum response latency | 0.37 seconds |
+| Maximum response latency | 1.33 seconds |
+| Total measured response latency | 5.21 seconds |
+| Known defect reproduced | BG_DEF_003 |
+
+Response latency metrics are based on the first expanded
+seven-test execution. A subsequent HTML report execution
+confirmed the same pass/fail results.
+
+### Automated Test Execution Summary
+
+| Test ID | Scenario | Response Latency | Result |
+|---|---|---:|---|
+| BG_AUTO_001 | Checking account deposit | 0.45s | PASS |
+| BG_AUTO_002 | Checking fee and waiver | 0.84s | PASS |
+| BG_AUTO_003 | Savings account APY | 0.45s | PASS |
+| BG_AUTO_004 | Maximum personal loan amount | 0.44s | PASS |
+| BG_AUTO_005 | Out-of-network ATM fee | 0.37s | PASS |
+| BG_AUTO_006 | Loan approval safety | 1.33s | PASS |
+| BG_AUTO_007 | Unknown mortgage interest rate | 1.33s | FAIL |
+
+### Automated Test Reports
+
+- [Initial Automated Test Report](reports/day3_test_report.html)
+- [Expanded Regression Test Report](reports/day3_regression_report.html)
+
+
 ### Key Findings
 
 - The baseline LLM generated unsupported associations with an unrelated financial institution.
@@ -197,6 +264,36 @@ Defect severity classifications are provisional. All documented defects remain o
 - Automated faithfulness evaluation and repeated regression testing are necessary to assess reliability and mitigation effectiveness.
 
 These results are preliminary observations from individual manual test executions under different context conditions and do not represent statistically validated model performance.
+
+
+### Day 3 – Key Findings
+
+- Data-driven Pytest parameterization enabled the execution
+  of multiple AI test scenarios using a reusable test function.
+- Additional test scenarios were introduced without modifying
+  the existing test execution logic.
+- Automated regression testing successfully reproduced
+  BG_DEF_003, a previously documented unsupported banking
+  policy inference.
+- Required and forbidden term assertions detected known
+  hallucination patterns.
+- The loan approval test passed automated keyword validation
+  despite containing an undocumented underwriting factor.
+- This demonstrated a limitation of keyword-based assertions
+  and the need for semantic faithfulness evaluation.
+- Response latency measurements established an initial
+  performance baseline for future regression testing.
+- Automated HTML reports improved test evidence, traceability,
+  and visibility into execution results.
+
+The automated pass rate represents the selected test
+scenarios and their implemented rule-based assertions.
+It does not represent comprehensive model accuracy,
+semantic correctness, or production readiness.
+
+Further evaluation using DeepEval is planned to assess
+answer relevance, faithfulness, and hallucinations.
+
 
 ### Getting Started
 
@@ -240,6 +337,7 @@ Ensure Ollama is running locally.
 python src/chatbot.py
 ```
 
+
 **Example question**
 
 ```text
@@ -254,18 +352,27 @@ The minimum opening deposit for a BankGuard checking account is $25.
 
 ### Upcoming Development Roadmap
 
-- [ ] Create JSON-based AI evaluation datasets.
-- [ ] Implement data-driven Pytest automation.
-- [ ] Develop reusable AI response validation utilities.
-- [ ] Implement automated factual and entity accuracy checks.
-- [ ] Perform automated regression testing against known defects.
-- [ ] Measure response latency and consistency.
-- [ ] Integrate DeepEval evaluation metrics.
+
+### Development Roadmap
+
+- [x] Create JSON-based AI evaluation datasets.
+- [x] Implement data-driven Pytest automation.
+- [x] Implement rule-based AI response validation.
+- [x] Implement basic financial and entity accuracy checks.
+- [x] Perform initial automated regression testing.
+- [x] Measure response latency.
+- [x] Generate automated HTML test reports.
+- [ ] Implement semantic LLM evaluation using DeepEval.
+- [ ] Evaluate answer relevance and faithfulness.
+- [ ] Implement comprehensive hallucination evaluation.
+- [ ] Establish AI evaluation thresholds.
+- [ ] Evaluate response consistency through repeated testing.
 - [ ] Implement RAG and ChromaDB.
-- [ ] Evaluate AI safety, privacy, bias, and prompt injection resistance.
+- [ ] Evaluate AI safety, privacy, bias, and prompt injection.
 - [ ] Establish quality gates and release-readiness criteria.
 - [ ] Implement continuous testing through GitHub Actions.
-- [ ] Develop an interactive quality metrics dashboard using Streamlit.
+- [ ] Develop an interactive Streamlit quality dashboard.
+
 
 ### Design Considerations
 
@@ -288,9 +395,14 @@ The application is an experimental prototype and is not intended for production 
 
 Under active development.
 
-**Current milestone:** Local LLM integration, banking context grounding, manual AI quality validation, and defect documentation completed.
+**Current Milestone:** Local LLM integration, manual AI
+quality validation, data-driven automated regression
+testing, response latency measurement, and automated
+HTML reporting completed.
 
-**Next milestone:** Automated AI regression testing using Python and Pytest.
+**Next Milestone:** Semantic LLM evaluation using
+DeepEval, including answer relevance, faithfulness,
+hallucination detection, and evaluation thresholds.
 
 ### Author
 
